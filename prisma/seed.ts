@@ -10,10 +10,10 @@ async function main() {
   // await prisma.user.deleteMany();
 
   // Crear usuario Admin
-  const adminPassword = await bcrypt.hash("Carlos79756051", 10);
+  const adminPassword = await bcrypt.hash("1000461132", 10);
   const admin = await prisma.user.upsert({
     where: { email: "admin" },
-    update: {},
+    update: { passwordHash: adminPassword },
     create: {
       email: "admin",
       passwordHash: adminPassword,

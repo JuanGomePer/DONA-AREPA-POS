@@ -1,6 +1,51 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 
+export async function GET() {
+  try {
+    const activeSession = await prisma.cashSession.findFirst({
+      where: { status: "OPEN" },
+    });
+    if (!activeSession) return NextResponse.json([]);
+
+    const sales = await prisma.sale.findMany({
+      where: { sessionId: activeSession.id },
+      include: {
+        items: { include: { dish: true } },
+        payments: { include: { method: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+
+    return NextResponse.json(
+      sales.map((s) => ({
+        id: s.id,
+        ticketNo: s.ticketNo,
+        total: s.total,
+        cost: s.cost,
+        createdAt: s.createdAt,
+        isManagement: s.isManagement,
+        items: s.items.map((it) => ({
+          qty: it.qty,
+          price: it.price,
+          cost: it.cost,
+          dish: { name: it.dish.name },
+        })),
+        payments: s.payments.map((p) => ({
+          amount: p.amount,
+          cashReceived: p.cashReceived,
+          changeGiven: p.changeGiven,
+          method: p.method
+            ? { id: p.method.id, name: p.method.name, enabled: p.method.enabled, isCash: p.method.isCash }
+            : null,
+        })),
+      }))
+    );
+  } catch (error) {
+    return NextResponse.json({ error: "Error" }, { status: 500 });
+  }
+}
+
 export async function POST(req: Request) {
   try {
     const body = await req.json();
