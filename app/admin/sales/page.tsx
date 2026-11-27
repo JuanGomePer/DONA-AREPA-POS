@@ -20,9 +20,9 @@ export default function AdminSales() {
   if (loading) return <div className="p-8 font-black animate-pulse text-blue-600">CARGANDO HISTORIAL...</div>;
 
   return (
-    <div className="p-8 max-w-5xl mx-auto min-h-screen bg-gray-50/50">
-      <header className="mb-10">
-        <h1 className="text-4xl font-black tracking-tighter text-gray-900">HISTORIAL DE CIERRES</h1>
+    <div className="p-4 lg:p-8 max-w-5xl mx-auto min-h-screen bg-gray-50/50">
+      <header className="mb-8 lg:mb-10">
+        <h1 className="text-2xl lg:text-4xl font-black tracking-tighter text-gray-900">HISTORIAL DE CIERRES</h1>
         <p className="text-gray-500 font-medium">Revisa el rendimiento por cada turno de caja</p>
       </header>
 
@@ -53,9 +53,9 @@ export default function AdminSales() {
                 {/* CABECERA */}
                 <div
                   onClick={() => setExpandedSession(isExpanded ? null : session.id)}
-                  className="p-7 cursor-pointer flex items-center justify-between"
+                  className="p-4 lg:p-7 cursor-pointer flex items-center justify-between gap-4"
                 >
-                  <div className="flex items-center gap-5">
+                  <div className="flex items-center gap-3 lg:gap-5 min-w-0">
                     <div
                       className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
                         session.closedAt ? "bg-gray-100 text-gray-400" : "bg-green-100 text-green-600"
@@ -107,7 +107,7 @@ export default function AdminSales() {
 
                 {/* DETALLE */}
                 {isExpanded && (
-                  <div className="px-7 pb-7 space-y-4">
+                  <div className="px-4 pb-4 lg:px-7 lg:pb-7 space-y-4">
                     {/* VENTAS REALES */}
                     <div className="bg-gray-50 rounded-[24px] p-6 border border-gray-200">
                       <div className="flex items-center gap-2 mb-4">
@@ -115,8 +115,8 @@ export default function AdminSales() {
                         <h4 className="font-black text-sm uppercase text-gray-700">Ventas reales</h4>
                       </div>
 
-                      <div className="overflow-hidden">
-                        <table className="w-full text-left">
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-left min-w-[480px]">
                           <thead className="text-[10px] font-black text-gray-400 uppercase border-b border-gray-200">
                             <tr>
                               <th className="pb-3">Ticket</th>

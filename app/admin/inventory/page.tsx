@@ -190,12 +190,12 @@ export default function AdminInventory() {
   };
 
   return (
-    <div className="p-8">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-black text-gray-900">Control de Stock</h1>
+    <div className="p-4 lg:p-8">
+      <div className="flex flex-wrap justify-between items-center mb-6 gap-3">
+        <h1 className="text-2xl lg:text-3xl font-black text-gray-900">Control de Stock</h1>
         <button
           onClick={openCreateModal}
-          className="bg-blue-600 text-white px-6 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors"
+          className="bg-blue-600 text-white px-4 lg:px-6 py-3 rounded-2xl font-bold flex items-center gap-2 hover:bg-blue-700 transition-colors shrink-0"
         >
           <Plus size={20} /> NUEVO INSUMO
         </button>
@@ -211,7 +211,7 @@ export default function AdminInventory() {
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
         {filteredIngredients.map((ing) => {
           const uc = unitCost(ing);
           const isAggregate = ["PORCION CONTABLE SALSAS", "SERVICIO"].includes(ing.name.toUpperCase());

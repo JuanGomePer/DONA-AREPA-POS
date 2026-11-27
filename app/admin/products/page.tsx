@@ -132,9 +132,9 @@ export default function AdminProductsPage() {
   }
 
   return (
-    <div className="p-8">
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-black text-gray-900">Productos (Costos)</h1>
+    <div className="p-4 lg:p-8">
+      <div className="flex flex-wrap items-center justify-between mb-6 gap-3">
+        <h1 className="text-2xl lg:text-3xl font-black text-gray-900">Productos (Costos)</h1>
         <button
           onClick={load}
           className="bg-gray-100 hover:bg-gray-200 text-gray-700 px-4 py-3 rounded-2xl font-black"

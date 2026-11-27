@@ -106,10 +106,10 @@ export default function AdminDishes() {
   };
 
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div className="p-4 lg:p-8 bg-gray-50 min-h-screen">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
         {/* FORMULARIO */}
-        <div className="bg-white p-8 rounded-[32px] shadow-sm border border-gray-200 h-fit sticky top-8">
+        <div className="bg-white p-6 lg:p-8 rounded-[32px] shadow-sm border border-gray-200 h-fit lg:sticky lg:top-8">
           <h2 className="text-xl font-black mb-6 flex items-center gap-2 text-gray-900">
             {editingId ? <Edit3 className="text-amber-500" /> : <Plus className="text-blue-600" />}
             {editingId ? "Editar Platillo" : "Nuevo Platillo"}

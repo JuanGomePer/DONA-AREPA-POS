@@ -443,9 +443,9 @@ export default function AdminReports() {
   const data = view === "weekly" ? weekly : monthly;
 
   return (
-    <div className="p-8 max-w-6xl mx-auto min-h-screen bg-gray-50/50">
-      <header className="mb-10">
-        <h1 className="text-4xl font-black tracking-tighter text-gray-900">REPORTES CONTABLES</h1>
+    <div className="p-4 lg:p-8 max-w-6xl mx-auto min-h-screen bg-gray-50/50">
+      <header className="mb-8 lg:mb-10">
+        <h1 className="text-2xl lg:text-4xl font-black tracking-tighter text-gray-900">REPORTES CONTABLES</h1>
       </header>
 
       {/* Tabs */}
@@ -563,10 +563,10 @@ export default function AdminReports() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-[40px] w-full max-w-4xl shadow-2xl flex flex-col max-h-[90vh]">
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white rounded-t-[40px] shrink-0">
-              <div className="flex justify-between items-center">
+            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4 lg:p-6 text-white rounded-t-[40px] shrink-0">
+              <div className="flex flex-wrap justify-between items-start gap-3">
                 <div>
-                  <h3 className="text-2xl font-black">
+                  <h3 className="text-xl lg:text-2xl font-black">
                     {selectedReport.weekKey
                       ? `Semana del ${getWeekRange(selectedReport.weekStart!)}`
                       : `${getMonthName(selectedReport.month!)} ${selectedReport.year}`}
@@ -593,7 +593,7 @@ export default function AdminReports() {
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-5">
+            <div className="flex-1 overflow-y-auto p-4 lg:p-6 space-y-5">
               {/* Vendido */}
               <div className="bg-blue-50 rounded-2xl p-5 border border-blue-100">
                 <div className="flex items-center gap-2 mb-4">
